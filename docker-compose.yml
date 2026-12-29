@@ -85,7 +85,7 @@ services:
     - traefik.http.routers.portfolio-admin-websecure.tls.certresolver=letsencrypt
     - traefik.http.routers.portfolio-admin-websecure.service=portfolio-admin
     - traefik.http.services.portfolio-admin.loadbalancer.server.port=3001
-    image: ghcr.io/naufalrf4/portfolio-admin:89c7949bda843e16bdf7f4b47a0b7845b4e6574f
+    image: ghcr.io/naufalrf4/portfolio-admin:b81a7111da74aea7ec057e76c7c00f1653de2f58
     depends_on:
       admin-migrate:
         condition: service_completed_successfully
@@ -103,7 +103,7 @@ services:
     depends_on:
       rag-bootstrap:
         condition: service_completed_successfully
-    image: ghcr.io/naufalrf4/portfolio-admin-migrator:89c7949bda843e16bdf7f4b47a0b7845b4e6574f
+    image: ghcr.io/naufalrf4/portfolio-admin-migrator:b81a7111da74aea7ec057e76c7c00f1653de2f58
   admin-cron:
     image: docker.io/library/node:22-bookworm-slim
     restart: unless-stopped
